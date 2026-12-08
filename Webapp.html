@@ -2,221 +2,113 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ironman Pace Planner</title>
     <style>
         * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 1rem;
-            background: #102522;
-            color: #f6faf8;
-            font: 1rem/1.5 system-ui, sans-serif;
-        }
-
-        main {
-            width: min(100%, 34rem);
-            padding: clamp(1rem, 5vw, 2.5rem);
-            border: 1px solid #53746a;
-            border-radius: 1.5rem;
-            background: #1b3630;
-            text-align: center;
-        }
-
-        h1 { margin: 0; line-height: 1.15; }
-        p { margin: 0.75rem 0; }
-
-        .scoreboard, .choices {
-            display: grid;
-            gap: 0.75rem;
-            margin: 1.5rem 0;
-        }
-
-        .scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-        .scoreboard div {
-            padding: 0.75rem;
-            border-radius: 0.75rem;
-            background: #102522;
-        }
-
-        .scoreboard dd {
-            margin: 0;
-            font-size: 2rem;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .scoreboard .move {
-            min-height: 1.5em;
-            color: #d3e6dd;
-            font-size: 1rem;
-            font-weight: 400;
-        }
-
-        button {
-            min-height: 3rem;
-            padding: 0.5rem 0.25rem;
-            border: 1px solid transparent;
-            border-radius: 0.75rem;
-            background: #bff69a;
-            color: #102522;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        button:hover:not(:disabled) { background: #dcffbc; }
-        button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-        button:disabled { opacity: 0.55; cursor: default; }
-
-        #result {
-            display: block;
-            min-height: 4.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        #reset { padding-inline: 1rem; }
-
-        .opponent { margin: 1rem 0; }
-        .opponent select { font: inherit; padding: .3rem; max-width: 100%; }
-        .match-summary { font-variant-numeric: tabular-nums; }
-        .back-link { color: #bff69a; }
-        .back-link:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+        body { margin: 0; background: #191c24; color: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+        main { width: min(61rem, calc(100% - 2rem)); margin: 2rem auto; }
+        a { color: #ffd3da; text-underline-offset: .2em; }
+        h1 { font: bold clamp(2.5rem, 7vw, 5rem)/1.05 Georgia, serif; margin: 1.5rem 0 .5rem; }
+        form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+        .field { display: grid; gap: .4rem; padding: 1rem; border: 1px solid #525764; border-radius: .7rem; }
+        .field input { width: 100%; padding: .5rem; font: inherit; border-radius: .3rem; border: 1px solid #babdc5; }
+        :focus-visible { outline: 3px solid #f68b9b; outline-offset: 3px; }
+        .results { margin-top: 1.5rem; background: #fff; color: #191c24; border-radius: .7rem; padding: 1.2rem; border-top: .4rem solid #b52b40; }
+        h2 { margin: 0; }
+        #finish { display: block; font-size: 2.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: .75rem; }
+        dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+        .chart { display: flex; height: .8rem; border-radius: .5rem; overflow: hidden; background: #dce0e7; }
+        .swim { background: #285aa0; }
+        .bike { background: #b52b40; }
+        .run { background: #217064; }
+        .transition { background: #807d88; }
     </style>
 </head>
 <body>
     <main>
-        <h1>Rock Paper Scissors</h1>
-        <p>First to 5 points wins. Ties score zero.</p>
+        <a href="FromScratch.html">← Road to Ironman</a>
+        <h1>Ironman Pace Planner</h1>
+        <p>Adjust your swim pace, bike speed, run pace, and transitions to see your estimated finish time.</p>
 
-        <div class="opponent">
-            <label for="opponent">Opponent</label>
-            <select id="opponent" aria-describedby="opponent-description">
-                <option value="random">Random</option>
-                <option value="adaptive">Pattern reader</option>
-            </select>
-            <p id="opponent-description">Random chooses each move with equal odds. Pattern reader tends to counter your most frequent previous move.</p>
-        </div>
+        <form id="pace-form">
+            <label class="field">Swim pace (min:sec per 100 m)
+                <input name="swim" value="2:00" type="text" required pattern="[0-9]{1,2}:[0-5][0-9]" title="Enter minutes and seconds, such as 2:00">
+            </label>
+            <label class="field">Bike speed (mph)
+                <input name="bike" value="18" type="number" min="1" max="80" step="0.1" required>
+            </label>
+            <label class="field">Run pace (min:sec per mile)
+                <input name="run" value="10:00" type="text" required pattern="[0-9]{1,2}:[0-5][0-9]" title="Enter minutes and seconds, such as 10:00">
+            </label>
+            <label class="field">Swim-to-bike transition (minutes)
+                <input name="t1" value="7" type="number" min="0" max="120" step="1" required>
+            </label>
+            <label class="field">Bike-to-run transition (minutes)
+                <input name="t2" value="5" type="number" min="0" max="120" step="1" required>
+            </label>
+        </form>
 
-        <dl class="scoreboard" aria-label="Score">
-            <div>
-                <dt>You</dt>
-                <dd id="player-score">0</dd>
-                <dd class="move" id="player-move">—</dd>
+        <section class="results" aria-labelledby="results-heading">
+            <h2 id="results-heading">Estimated finish</h2>
+            <output id="finish" form="pace-form">—</output>
+            <div class="chart" aria-hidden="true">
+                <span class="swim"></span><span class="transition"></span><span class="bike"></span><span class="transition"></span><span class="run"></span>
             </div>
-            <div>
-                <dt>CPU</dt>
-                <dd id="cpu-score">0</dd>
-                <dd class="move" id="cpu-move">—</dd>
-            </div>
-        </dl>
-
-        <div class="choices" role="group" aria-label="Choose your move">
-            <button type="button" data-choice="Rock">Rock</button>
-            <button type="button" data-choice="Paper">Paper</button>
-            <button type="button" data-choice="Scissors">Scissors</button>
-        </div>
-
-        <output id="result">Choose Rock, Paper, or Scissors to start.</output>
-        <p class="match-summary" id="match-summary">Rounds played: 0 · Ties: 0</p>
-        <button type="button" id="reset">Reset match</button>
-        <p><a class="back-link" href="FromScratch.html">Back to A Day in Zion</a></p>
+            <dl class="splits">
+                <div><dt>Swim</dt><dd>—</dd></div>
+                <div><dt>T1</dt><dd>—</dd></div>
+                <div><dt>Bike</dt><dd>—</dd></div>
+                <div><dt>T2</dt><dd>—</dd></div>
+                <div><dt>Run</dt><dd>—</dd></div>
+            </dl>
+        </section>
     </main>
-
     <script>
-        const winningScore = 5;
-        const beats = { Rock: 'Scissors', Paper: 'Rock', Scissors: 'Paper' };
-        const choices = Object.keys(beats);
-        const moveButtons = document.querySelectorAll('[data-choice]');
-        const playerScoreDisplay = document.querySelector('#player-score');
-        const cpuScoreDisplay = document.querySelector('#cpu-score');
-        const playerMoveDisplay = document.querySelector('#player-move');
-        const cpuMoveDisplay = document.querySelector('#cpu-move');
-        const result = document.querySelector('#result');
-        const resetButton = document.querySelector('#reset');
-        const opponent = document.querySelector('#opponent');
-        const matchSummary = document.querySelector('#match-summary');
-        const moveCounts = { Rock: 0, Paper: 0, Scissors: 0 };
+        const form = document.querySelector('#pace-form');
+        const finish = document.querySelector('#finish');
+        const splitLabels = document.querySelectorAll('.splits dd');
+        const bars = document.querySelectorAll('.chart span');
 
-        let rounds = 0;
-        let ties = 0;
-
-        let playerScore = 0;
-        let cpuScore = 0;
-
-        function updateScore() {
-            playerScoreDisplay.textContent = playerScore;
-            cpuScoreDisplay.textContent = cpuScore;
-            matchSummary.textContent = `Rounds played: ${rounds} · Ties: ${ties}`;
+        function paceSeconds(value) {
+            const [minutes, seconds] = value.split(':').map(Number);
+            return minutes * 60 + seconds;
         }
 
-        function chooseCpuMove() {
-            if (opponent.value === 'adaptive' && rounds > 0 && Math.random() < 0.75) {
-                const mostPlayed = Math.max(...Object.values(moveCounts));
-                const likelyMoves = choices.filter(move => moveCounts[move] === mostPlayed);
-                const predictedMove = likelyMoves[Math.floor(Math.random() * likelyMoves.length)];
-                return choices.find(move => beats[move] === predictedMove);
-            }
-
-            return choices[Math.floor(Math.random() * choices.length)];
+        function formatTime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor(seconds / 60) % 60;
+            const remainder = seconds % 60;
+            return [hours, minutes, remainder].map(part => String(part).padStart(2, '0')).join(':');
         }
 
-        function playRound(playerChoice) {
-            const cpuChoice = chooseCpuMove();
-            rounds++;
-            moveCounts[playerChoice]++;
-            opponent.disabled = true;
-            playerMoveDisplay.textContent = playerChoice;
-            cpuMoveDisplay.textContent = cpuChoice;
-            let roundResult = 'Tie round.';
+        function updateEstimate() {
+            const { swim, bike, run, t1, t2 } = form.elements;
+            const swimPace = paceSeconds(swim.value);
+            const runPace = paceSeconds(run.value);
+            swim.setCustomValidity(swimPace === 0 ? 'Enter a swim pace above zero.' : '');
+            run.setCustomValidity(runPace === 0 ? 'Enter a run pace above zero.' : '');
 
-            if (beats[playerChoice] === cpuChoice) {
-                playerScore++;
-                roundResult = 'You win the round!';
-            } else if (beats[cpuChoice] === playerChoice) {
-                cpuScore++;
-                roundResult = 'CPU wins the round.';
-            } else {
-                ties++;
+            if (!form.checkValidity()) {
+                finish.textContent = 'Check your inputs';
+                splitLabels.forEach(label => { label.textContent = '—'; });
+                bars.forEach(bar => { bar.style.flexGrow = ''; });
+                return;
             }
 
-            updateScore();
-
-            if (playerScore === winningScore || cpuScore === winningScore) {
-                roundResult = playerScore === winningScore
-                    ? 'You win the match!'
-                    : 'CPU wins the match.';
-                moveButtons.forEach(button => { button.disabled = true; });
-                resetButton.focus();
-            }
-
-            result.textContent = `You chose ${playerChoice}. CPU chose ${cpuChoice}. ${roundResult} Score: ${playerScore} to ${cpuScore}.`;
+            const splits = [swimPace * 38, t1.valueAsNumber * 60, 112 / bike.valueAsNumber * 3600, t2.valueAsNumber * 60, runPace * 26.2].map(Math.round);
+            const total = splits.reduce((sum, split) => sum + split, 0);
+            finish.textContent = formatTime(total);
+            splits.forEach((seconds, index) => {
+                splitLabels[index].textContent = formatTime(seconds);
+                bars[index].style.flexGrow = seconds;
+            });
         }
 
-        moveButtons.forEach(button => {
-            button.addEventListener('click', () => playRound(button.dataset.choice));
-        });
-
-        resetButton.addEventListener('click', () => {
-            playerScore = 0;
-            cpuScore = 0;
-            rounds = 0;
-            ties = 0;
-            choices.forEach(move => { moveCounts[move] = 0; });
-            opponent.disabled = false;
-            updateScore();
-            playerMoveDisplay.textContent = '—';
-            cpuMoveDisplay.textContent = '—';
-            moveButtons.forEach(button => { button.disabled = false; });
-            result.textContent = 'New match. Choose Rock, Paper, or Scissors.';
-            moveButtons[0].focus();
-        });
+        form.addEventListener('input', updateEstimate);
+        form.addEventListener('submit', event => event.preventDefault());
+        updateEstimate();
     </script>
 </body>
 </html>

@@ -2,14 +2,14 @@
 
 body {
     margin: 0;
-    background-color: #f5eee3;
-    color: #242a25;
+    background-color: #f3f4f7;
+    color: #191c24;
     font-family: system-ui, sans-serif;
     line-height: 1.65;
 }
 
 a {
-    color: #84402b;
+    color: #a62435;
     text-underline-offset: .2em;
 }
 
@@ -24,9 +24,10 @@ a:focus-visible {
 }
 
 .hero {
-    background: #25372e;
-    color: #fff8ea;
+    background: #191c24;
+    color: #fff;
     padding: 1.5rem 0 3.5rem;
+    border-bottom: .4rem solid #b52b40;
 }
 
 .hero nav {
@@ -54,14 +55,14 @@ h2 {
 }
 
 .panel {
-    background: #fffdf8;
-    border: 1px solid #decfbc;
+    background: #fff;
+    border: 1px solid #dce0e7;
     border-radius: 1rem;
     margin-block: 1.5rem;
     padding: clamp(1rem, 4vw, 2.5rem);
 }
 
-.trail-grid {
+.race-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 2rem;
@@ -88,5 +89,5 @@ iframe { width: 100%; height: 100%; border: 0; display: block; }
 footer { padding-block: 0 2rem; }
 
 @media (max-width: 42rem) {
-    .trail-grid { grid-template-columns: 1fr; }
+    .race-grid { grid-template-columns: 1fr; }
 }
