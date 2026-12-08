@@ -7,54 +7,73 @@
     <title>Reed Broberg | Résumé</title>
     <link rel="icon" href="assets/favicon.ico">
     <link href="css/styles.css" rel="stylesheet">
+    <style>
+        body { background: #f2f5f7; color: #172d40; font-family: system-ui, sans-serif; font-size: 1rem; }
+        .resume-header {
+            background: linear-gradient(90deg, #10263b 12%, rgba(16, 38, 59, .86) 60%, rgba(16, 38, 59, .58)),
+                url('assets/img/IMG_6093.jpeg') center 45% / cover;
+            color: white;
+            padding-block: clamp(3rem, 9vw, 7rem);
+        }
+        .resume-header h1 { font: bold clamp(2.9rem, 8vw, 6rem)/1 Georgia, serif; margin: 0 0 .75rem; }
+        .resume-header p { margin: 0; font-size: clamp(1rem, 2.7vw, 1.3rem); }
+        .resume-header a { display: inline-block; margin-top: 1.4rem; color: white; text-underline-offset: .22em; }
+        .resume-wrap { max-width: 66rem; }
+        .resume-card { background: white; padding: clamp(1.25rem, 4vw, 2.25rem); border: 1px solid #d8e1e8; border-radius: .75rem; }
+        .resume-card h2 { color: #175472; font-size: 1.15rem; margin: 0 0 1rem; }
+        .resume-card h3 { font-size: 1.1rem; margin-bottom: .35rem; }
+        .resume-card p { margin: 0; color: #425467; }
+        .resume-card article + article { border-top: 1px solid #d8e1e8; margin-top: 1.3rem; padding-top: 1.3rem; }
+        .resume-card ul { padding-left: 1.2rem; }
+        .resume-card li + li { margin-top: .35rem; }
+    </style>
 </head>
 <body>
-    <header class="masthead" style="background-image: url('assets/img/IMG_6093.jpeg')">
-        <div class="container px-4 px-lg-5">
-            <div class="site-heading">
-                <h1>Reed Broberg</h1>
-                <span class="subheading">Résumé</span>
-            </div>
+    <header class="resume-header">
+        <div class="container resume-wrap px-4">
+            <h1>Reed Broberg</h1>
+            <p>Pre-Accounting, BYU</p>
+            <a href="https://www.linkedin.com/in/reed-broberg-5ba30a348/">LinkedIn</a>
         </div>
     </header>
-    <main class="container px-4 px-lg-5 pb-5">
-        <div class="row justify-content-center">
-            <div class="col-md-10 col-lg-8">
-                <section aria-labelledby="education">
-                    <h2 id="education">Education</h2>
-                    <h3 class="h5 mt-3">Brigham Young University</h3>
-                    <p class="mt-2 mb-3">Student pursuing a career in accounting.</p>
-                </section>
-                <hr class="my-4">
-                <section aria-labelledby="experience">
+    <main class="container resume-wrap px-4 py-4 py-md-5" aria-label="Résumé">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <section class="resume-card mb-4" aria-labelledby="experience">
                     <h2 id="experience">Experience</h2>
-                    <h3 class="h5 mt-3">Real Estate Investment</h3>
-                    <p class="mt-2 mb-3">Work experience in real estate investment.</p>
-                    <h3 class="h5 mt-3">Volunteer Missionary</h3>
-                    <p class="mt-2 mb-3">Completed two years of volunteer service in Barbados.</p>
+                    <article>
+                        <h3>Network Growth Specialist</h3>
+                        <p>Book Launch Partners</p>
+                    </article>
+                    <article>
+                        <h3>Volunteer Missionary</h3>
+                        <p>Two years of volunteer service in Barbados.</p>
+                    </article>
                 </section>
-                <hr class="my-4">
-                <section aria-labelledby="projects">
-                    <h2 id="projects">Projects</h2>
-                    <h3 class="h5 mt-3">Web Development Final Project</h3>
-                    <p class="mt-2 mb-3">A responsive portfolio, a custom HTML and CSS page that embeds an interactive Tableau dashboard, and a JavaScript pace planner that estimates Ironman race splits.</p>
-                </section>
-                <hr class="my-4">
-                <section aria-labelledby="skills">
-                    <h2 id="skills">Technical skills</h2>
+                <section class="resume-card" aria-labelledby="skills">
+                    <h2 id="skills">Skills</h2>
                     <ul class="mb-0">
-                        <li>HTML and CSS</li>
-                        <li>Bootstrap layouts</li>
-                        <li>JavaScript and interactive web pages</li>
+                        <li>Professional communication</li>
+                        <li>Relationship building</li>
+                        <li>Team collaboration</li>
+                        <li>Time management and organization</li>
+                    </ul>
+                </section>
+            </div>
+            <div class="col-lg-5">
+                <section class="resume-card mb-4" aria-labelledby="education">
+                    <h2 id="education">Education</h2>
+                    <p>Pre-Accounting, BYU</p>
+                </section>
+                <section class="resume-card" aria-labelledby="about-me">
+                    <h2 id="about-me">About me</h2>
+                    <ul class="mb-0">
+                        <li>Born in California, grew up in Provo</li>
+                        <li>Love Skiing</li>
                     </ul>
                 </section>
             </div>
         </div>
     </main>
-    <footer class="border-top">
-        <div class="container text-center">
-            <a href="https://www.linkedin.com/in/reed-broberg-5ba30a348/">LinkedIn</a>
-        </div>
-    </footer>
 </body>
 </html>

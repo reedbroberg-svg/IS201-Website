@@ -2,14 +2,14 @@
 
 body {
     margin: 0;
-    background-color: #f3f4f7;
-    color: #191c24;
+    background-color: #eff4fa;
+    color: #112742;
     font-family: system-ui, sans-serif;
     line-height: 1.65;
 }
 
 a {
-    color: #a62435;
+    color: #005493;
     text-underline-offset: .2em;
 }
 
@@ -24,10 +24,10 @@ a:focus-visible {
 }
 
 .hero {
-    background: #191c24;
+    background: #083c79;
     color: #fff;
     padding: 1.5rem 0 3.5rem;
-    border-bottom: .4rem solid #b52b40;
+    border-bottom: .4rem solid #e13142;
 }
 
 .hero nav {
@@ -62,7 +62,7 @@ h2 {
     padding: clamp(1rem, 4vw, 2.5rem);
 }
 
-.race-grid {
+.history-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 2rem;
@@ -89,5 +89,5 @@ iframe { width: 100%; height: 100%; border: 0; display: block; }
 footer { padding-block: 0 2rem; }
 
 @media (max-width: 42rem) {
-    .race-grid { grid-template-columns: 1fr; }
+    .history-grid { grid-template-columns: 1fr; }
 }

@@ -3,112 +3,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ironman Pace Planner</title>
+    <title>Dodgers Walk-Off Challenge</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; background: #191c24; color: #fff; font: 1rem/1.5 system-ui, sans-serif; }
-        main { width: min(61rem, calc(100% - 2rem)); margin: 2rem auto; }
-        a { color: #ffd3da; text-underline-offset: .2em; }
-        h1 { font: bold clamp(2.5rem, 7vw, 5rem)/1.05 Georgia, serif; margin: 1.5rem 0 .5rem; }
-        form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
-        .field { display: grid; gap: .4rem; padding: 1rem; border: 1px solid #525764; border-radius: .7rem; }
-        .field input { width: 100%; padding: .5rem; font: inherit; border-radius: .3rem; border: 1px solid #babdc5; }
-        :focus-visible { outline: 3px solid #f68b9b; outline-offset: 3px; }
-        .results { margin-top: 1.5rem; background: #fff; color: #191c24; border-radius: .7rem; padding: 1.2rem; border-top: .4rem solid #b52b40; }
-        h2 { margin: 0; }
-        #finish { display: block; font-size: 2.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-        .splits { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: .75rem; }
-        dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
-        .chart { display: flex; height: .8rem; border-radius: .5rem; overflow: hidden; background: #dce0e7; }
-        .swim { background: #285aa0; }
-        .bike { background: #b52b40; }
-        .run { background: #217064; }
-        .transition { background: #807d88; }
+        body { margin: 0; background: #eff4fa; color: #112742; font: 1rem/1.55 system-ui, sans-serif; }
+        header { background: #083c79; color: white; border-bottom: .35rem solid #e13142; }
+        .wrap { width: min(48rem, calc(100% - 2rem)); margin-inline: auto; }
+        header .wrap { padding-block: 1.5rem 2.25rem; }
+        a { color: inherit; text-underline-offset: .2em; }
+        h1 { font: bold clamp(2.3rem, 7vw, 4.5rem)/1.05 Georgia, serif; margin: 1.25rem 0 .5rem; }
+        main { padding-block: 1.5rem 2.5rem; }
+        .scoreboard { background: #112742; color: white; border-radius: .75rem; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 0 0 1rem; padding: 1rem .35rem; }
+        .scoreboard dd { margin: 0; font-size: 2rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+        .panel { background: white; border: 1px solid #dce0e7; border-radius: .75rem; padding: 1rem; }
+        .controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+        button { font: inherit; font-weight: 650; padding: .6rem .9rem; border-radius: .4rem; border: 1px solid #005493; background: #005493; color: white; cursor: pointer; }
+        button:disabled { background: #e8eef5; color: #435369; border-color: #b6c4d4; cursor: default; }
+        #reset { background: white; color: #005493; }
+        :focus-visible { outline: 3px solid #b8273b; outline-offset: 3px; }
+        header a:focus-visible { outline-color: white; }
+        #result { min-height: 3.1em; }
     </style>
 </head>
 <body>
-    <main>
-        <a href="FromScratch.html">← Road to Ironman</a>
-        <h1>Ironman Pace Planner</h1>
-        <p>Adjust your swim pace, bike speed, run pace, and transitions to see your estimated finish time.</p>
-
-        <form id="pace-form">
-            <label class="field">Swim pace (min:sec per 100 m)
-                <input name="swim" value="2:00" type="text" required pattern="[0-9]{1,2}:[0-5][0-9]" title="Enter minutes and seconds, such as 2:00">
-            </label>
-            <label class="field">Bike speed (mph)
-                <input name="bike" value="18" type="number" min="1" max="80" step="0.1" required>
-            </label>
-            <label class="field">Run pace (min:sec per mile)
-                <input name="run" value="10:00" type="text" required pattern="[0-9]{1,2}:[0-5][0-9]" title="Enter minutes and seconds, such as 10:00">
-            </label>
-            <label class="field">Swim-to-bike transition (minutes)
-                <input name="t1" value="7" type="number" min="0" max="120" step="1" required>
-            </label>
-            <label class="field">Bike-to-run transition (minutes)
-                <input name="t2" value="5" type="number" min="0" max="120" step="1" required>
-            </label>
-        </form>
-
-        <section class="results" aria-labelledby="results-heading">
-            <h2 id="results-heading">Estimated finish</h2>
-            <output id="finish" form="pace-form">—</output>
-            <div class="chart" aria-hidden="true">
-                <span class="swim"></span><span class="transition"></span><span class="bike"></span><span class="transition"></span><span class="run"></span>
+    <header>
+        <div class="wrap">
+            <a href="FromScratch.html">← Los Angeles Dodgers</a>
+            <h1>Walk-Off Challenge</h1>
+            <p>Bottom of the ninth. The Dodgers trail by one with a runner on second and one out. Score twice before the inning ends.</p>
+        </div>
+    </header>
+    <main class="wrap">
+        <dl class="scoreboard" aria-label="Score and outs">
+            <div><dt>Visitors</dt><dd>4</dd></div>
+            <div><dt>Dodgers</dt><dd id="score">3</dd></div>
+            <div><dt>Outs</dt><dd id="outs">1</dd></div>
+        </dl>
+        <section class="panel" aria-label="At bat">
+            <p id="bases">Runner on second.</p>
+            <p>Contact swings produce more singles. Power swings hit more home runs but make more outs.</p>
+            <div class="controls">
+                <button type="button" data-swing="contact">Contact swing</button>
+                <button type="button" data-swing="power">Power swing</button>
+                <button type="button" id="reset">Restart inning</button>
             </div>
-            <dl class="splits">
-                <div><dt>Swim</dt><dd>—</dd></div>
-                <div><dt>T1</dt><dd>—</dd></div>
-                <div><dt>Bike</dt><dd>—</dd></div>
-                <div><dt>T2</dt><dd>—</dd></div>
-                <div><dt>Run</dt><dd>—</dd></div>
-            </dl>
+            <p id="result" role="status">Choose a swing to step up to the plate.</p>
+            <p>In this simulation, runners advance one base on a single, two on a double, and score on a home run.</p>
         </section>
     </main>
     <script>
-        const form = document.querySelector('#pace-form');
-        const finish = document.querySelector('#finish');
-        const splitLabels = document.querySelectorAll('.splits dd');
-        const bars = document.querySelectorAll('.chart span');
+        const visitorScore = 4;
+        const scoreDisplay = document.querySelector('#score');
+        const outsDisplay = document.querySelector('#outs');
+        const basesDisplay = document.querySelector('#bases');
+        const result = document.querySelector('#result');
+        const reset = document.querySelector('#reset');
+        const swingButtons = document.querySelectorAll('[data-swing]');
+        const baseNames = ['first', 'second', 'third'];
+        const swings = {
+            contact: { homer: 0.05, double: 0.14, single: 0.54 },
+            power: { homer: 0.23, double: 0.33, single: 0.40 }
+        };
+        let score, outs, bases;
 
-        function paceSeconds(value) {
-            const [minutes, seconds] = value.split(':').map(Number);
-            return minutes * 60 + seconds;
+        function render() {
+            scoreDisplay.textContent = score;
+            outsDisplay.textContent = outs;
+            const occupied = baseNames.filter((name, index) => bases[index]);
+            const list = new Intl.ListFormat('en').format(occupied);
+            basesDisplay.textContent = occupied.length ? `Occupied bases: ${list}.` : 'Bases empty.';
         }
 
-        function formatTime(seconds) {
-            const hours = Math.floor(seconds / 3600);
-            const minutes = Math.floor(seconds / 60) % 60;
-            const remainder = seconds % 60;
-            return [hours, minutes, remainder].map(part => String(part).padStart(2, '0')).join(':');
+        function startInning() {
+            score = 3;
+            outs = 1;
+            bases = [false, true, false];
+            swingButtons.forEach(button => { button.disabled = false; });
+            result.textContent = 'Choose a swing to step up to the plate.';
+            render();
         }
 
-        function updateEstimate() {
-            const { swim, bike, run, t1, t2 } = form.elements;
-            const swimPace = paceSeconds(swim.value);
-            const runPace = paceSeconds(run.value);
-            swim.setCustomValidity(swimPace === 0 ? 'Enter a swim pace above zero.' : '');
-            run.setCustomValidity(runPace === 0 ? 'Enter a run pace above zero.' : '');
+        function advanceRunners(distance) {
+            for (let index = bases.length - 1; index >= 0; index--) {
+                if (bases[index]) {
+                    bases[index] = false;
+                    const destination = index + distance;
+                    if (destination >= bases.length) score++;
+                    else bases[destination] = true;
+                }
+            }
+            if (distance >= 4) score++;
+            else bases[distance - 1] = true;
+        }
 
-            if (!form.checkValidity()) {
-                finish.textContent = 'Check your inputs';
-                splitLabels.forEach(label => { label.textContent = '—'; });
-                bars.forEach(bar => { bar.style.flexGrow = ''; });
-                return;
+        function playAtBat(swing) {
+            const roll = Math.random();
+            const odds = swings[swing];
+            let play;
+            if (roll < odds.homer) {
+                advanceRunners(4);
+                play = 'Home run!';
+            } else if (roll < odds.double) {
+                advanceRunners(2);
+                play = 'Double into the gap!';
+            } else if (roll < odds.single) {
+                advanceRunners(1);
+                play = 'Base hit!';
+            } else {
+                outs++;
+                play = 'The batter is out.';
             }
 
-            const splits = [swimPace * 38, t1.valueAsNumber * 60, 112 / bike.valueAsNumber * 3600, t2.valueAsNumber * 60, runPace * 26.2].map(Math.round);
-            const total = splits.reduce((sum, split) => sum + split, 0);
-            finish.textContent = formatTime(total);
-            splits.forEach((seconds, index) => {
-                splitLabels[index].textContent = formatTime(seconds);
-                bars[index].style.flexGrow = seconds;
-            });
+            if (score > visitorScore || outs === 3) {
+                play += score > visitorScore ? ' Walk-off! The Dodgers win.' :
+                    score === visitorScore ? ' The game is tied and goes to extra innings.' :
+                    ' The visitors win.';
+                swingButtons.forEach(button => { button.disabled = true; });
+                reset.focus();
+            }
+            result.textContent = `${play} Dodgers ${score}, visitors ${visitorScore}. ${outs} out${outs === 1 ? '' : 's'}.`;
+            render();
         }
 
-        form.addEventListener('input', updateEstimate);
-        form.addEventListener('submit', event => event.preventDefault());
-        updateEstimate();
+        swingButtons.forEach(button => {
+            button.addEventListener('click', () => playAtBat(button.dataset.swing));
+        });
+        reset.addEventListener('click', () => {
+            startInning();
+            swingButtons[0].focus();
+        });
+        startInning();
     </script>
 </body>
 </html>
