@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 1rem;
+            background: #102522;
+            color: #f6faf8;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+
+        main {
+            width: min(100%, 34rem);
+            padding: clamp(1rem, 5vw, 2.5rem);
+            border: 1px solid #53746a;
+            border-radius: 1.5rem;
+            background: #1b3630;
+            text-align: center;
+        }
+
+        h1 { margin: 0; line-height: 1.15; }
+        p { margin: 0.75rem 0; }
+
+        .scoreboard, .choices {
+            display: grid;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .scoreboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        .scoreboard div {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background: #102522;
+        }
+
+        .scoreboard dd {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .scoreboard .move {
+            min-height: 1.5em;
+            color: #d3e6dd;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        button {
+            min-height: 3rem;
+            padding: 0.5rem 0.25rem;
+            border: 1px solid transparent;
+            border-radius: 0.75rem;
+            background: #bff69a;
+            color: #102522;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover:not(:disabled) { background: #dcffbc; }
+        button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+        button:disabled { opacity: 0.55; cursor: default; }
+
+        #result {
+            display: block;
+            min-height: 4.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        #reset { padding-inline: 1rem; }
+
+        .opponent { margin: 1rem 0; }
+        .opponent select { font: inherit; padding: .3rem; max-width: 100%; }
+        .match-summary { font-variant-numeric: tabular-nums; }
+        .back-link { color: #bff69a; }
+        .back-link:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Rock Paper Scissors</h1>
+        <p>First to 5 points wins. Ties score zero.</p>
+
+        <div class="opponent">
+            <label for="opponent">Opponent</label>
+            <select id="opponent" aria-describedby="opponent-description">
+                <option value="random">Random</option>
+                <option value="adaptive">Pattern reader</option>
+            </select>
+            <p id="opponent-description">Random chooses each move with equal odds. Pattern reader tends to counter your most frequent previous move.</p>
+        </div>
+
+        <dl class="scoreboard" aria-label="Score">
+            <div>
+                <dt>You</dt>
+                <dd id="player-score">0</dd>
+                <dd class="move" id="player-move">—</dd>
+            </div>
+            <div>
+                <dt>CPU</dt>
+                <dd id="cpu-score">0</dd>
+                <dd class="move" id="cpu-move">—</dd>
+            </div>
+        </dl>
+
+        <div class="choices" role="group" aria-label="Choose your move">
+            <button type="button" data-choice="Rock">Rock</button>
+            <button type="button" data-choice="Paper">Paper</button>
+            <button type="button" data-choice="Scissors">Scissors</button>
+        </div>
+
+        <output id="result">Choose Rock, Paper, or Scissors to start.</output>
+        <p class="match-summary" id="match-summary">Rounds played: 0 · Ties: 0</p>
+        <button type="button" id="reset">Reset match</button>
+        <p><a class="back-link" href="FromScratch.html">Back to A Day in Zion</a></p>
+    </main>
+
+    <script>
+        const winningScore = 5;
+        const beats = { Rock: 'Scissors', Paper: 'Rock', Scissors: 'Paper' };
+        const choices = Object.keys(beats);
+        const moveButtons = document.querySelectorAll('[data-choice]');
+        const playerScoreDisplay = document.querySelector('#player-score');
+        const cpuScoreDisplay = document.querySelector('#cpu-score');
+        const playerMoveDisplay = document.querySelector('#player-move');
+        const cpuMoveDisplay = document.querySelector('#cpu-move');
+        const result = document.querySelector('#result');
+        const resetButton = document.querySelector('#reset');
+        const opponent = document.querySelector('#opponent');
+        const matchSummary = document.querySelector('#match-summary');
+        const moveCounts = { Rock: 0, Paper: 0, Scissors: 0 };
+
+        let rounds = 0;
+        let ties = 0;
+
+        let playerScore = 0;
+        let cpuScore = 0;
+
+        function updateScore() {
+            playerScoreDisplay.textContent = playerScore;
+            cpuScoreDisplay.textContent = cpuScore;
+            matchSummary.textContent = `Rounds played: ${rounds} · Ties: ${ties}`;
+        }
+
+        function chooseCpuMove() {
+            if (opponent.value === 'adaptive' && rounds > 0 && Math.random() < 0.75) {
+                const mostPlayed = Math.max(...Object.values(moveCounts));
+                const likelyMoves = choices.filter(move => moveCounts[move] === mostPlayed);
+                const predictedMove = likelyMoves[Math.floor(Math.random() * likelyMoves.length)];
+                return choices.find(move => beats[move] === predictedMove);
+            }
+
+            return choices[Math.floor(Math.random() * choices.length)];
+        }
+
+        function playRound(playerChoice) {
+            const cpuChoice = chooseCpuMove();
+            rounds++;
+            moveCounts[playerChoice]++;
+            opponent.disabled = true;
+            playerMoveDisplay.textContent = playerChoice;
+            cpuMoveDisplay.textContent = cpuChoice;
+            let roundResult = 'Tie round.';
+
+            if (beats[playerChoice] === cpuChoice) {
+                playerScore++;
+                roundResult = 'You win the round!';
+            } else if (beats[cpuChoice] === playerChoice) {
+                cpuScore++;
+                roundResult = 'CPU wins the round.';
+            } else {
+                ties++;
+            }
+
+            updateScore();
+
+            if (playerScore === winningScore || cpuScore === winningScore) {
+                roundResult = playerScore === winningScore
+                    ? 'You win the match!'
+                    : 'CPU wins the match.';
+                moveButtons.forEach(button => { button.disabled = true; });
+                resetButton.focus();
+            }
+
+            result.textContent = `You chose ${playerChoice}. CPU chose ${cpuChoice}. ${roundResult} Score: ${playerScore} to ${cpuScore}.`;
+        }
+
+        moveButtons.forEach(button => {
+            button.addEventListener('click', () => playRound(button.dataset.choice));
+        });
+
+        resetButton.addEventListener('click', () => {
+            playerScore = 0;
+            cpuScore = 0;
+            rounds = 0;
+            ties = 0;
+            choices.forEach(move => { moveCounts[move] = 0; });
+            opponent.disabled = false;
+            updateScore();
+            playerMoveDisplay.textContent = '—';
+            cpuMoveDisplay.textContent = '—';
+            moveButtons.forEach(button => { button.disabled = false; });
+            result.textContent = 'New match. Choose Rock, Paper, or Scissors.';
+            moveButtons[0].focus();
+        });
+    </script>
+</body>
+</html>
